@@ -25,7 +25,6 @@ const authenticateUser = (req, res, next) => {
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
     req.user = decoded;
-    console.log(req.user);
     next();
   } catch (err) {
     return res
@@ -57,7 +56,6 @@ replayRouter.post(
     });
 
     boxcars.on("close", async (code) => {
-      console.log("boxcars-cli closed");
       fs.unlinkSync(replayPath);
 
       if (code !== 0) {
@@ -66,15 +64,6 @@ replayRouter.post(
       }
 
       try {
-        const jsonFilePath = path.resolve(
-          "parsed_json",
-          `${req.file.filename}.json`
-        );
-
-        fs.mkdirSync(path.dirname(jsonFilePath), { recursive: true });
-
-        fs.writeFileSync(jsonFilePath, output);
-
         const replayJson = JSON.parse(output);
 
         const matchInfo = {
@@ -139,8 +128,8 @@ replayRouter.post(
         }
 
         res.status(200).send({
-          match: matchInfo,
-          player_stats: playerStatsArray,
+          id: matchInfo.id,
+          message: "Replay uploaded successfully",
         });
       } catch (e) {
         console.error("JSON parse error:", e);
