@@ -14,8 +14,8 @@ jobs:
 
       - name: Build and deploy with Docker Compose
         run: |
-          docker compose down
-          docker compose up --build -d
+          docker-compose down
+          docker-compose up --build -d
 
       - name: Add env file
         run: |
