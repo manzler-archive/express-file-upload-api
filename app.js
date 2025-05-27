@@ -1,7 +1,10 @@
 import express from "express";
-import { PORT } from "./config/env.js";
-
+import dotenv from "dotenv";
 import replayRouter from "./routes/replay.routes.js";
+
+dotenv.config();
+
+const { PORT } = process.env;
 
 const app = express();
 
@@ -12,5 +15,5 @@ app.get("/", (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server is running on  http://localhost:${PORT}`);
+  console.log(`Server is running on http://localhost:${PORT}`);
 });
