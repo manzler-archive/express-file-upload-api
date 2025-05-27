@@ -16,8 +16,3 @@ jobs:
         run: |
           docker-compose down
           docker-compose up --build -d
-
-      - name: Add env file
-        run: |
-          touch .env
-          echo "${{ secrets.PRODUCTION_ENV }}" > .env
