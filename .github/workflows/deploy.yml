@@ -12,6 +12,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Add env file
+        run: |
+          touch .env
+          echo "${{ secrets.PRODUCTION_ENV }}" > .env
+
       - name: Build and deploy with Docker Compose
         run: |
           docker-compose down
