@@ -114,6 +114,9 @@ replayRouter.post(
           .insert(matchInfo);
 
         if (matchError) {
+          if (matchError.code === "23505") {
+            return res.status(400).send("Replay already exists");
+          }
           console.error("Supabase match insert error:", matchError);
           return res.status(500).send("Failed to save match data.");
         }
