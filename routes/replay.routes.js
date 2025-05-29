@@ -42,7 +42,12 @@ replayRouter.post(
 
     const replayPath = path.resolve(req.file.path);
 
-    const boxcars = spawn("./boxcars-cli", [replayPath]);
+    const boxcars = spawn(
+      process.env.NODE_ENV === "production"
+        ? "./boxcars-linux-cli"
+        : "./boxcars-cli",
+      [replayPath]
+    );
 
     let output = "";
     let errorOutput = "";
